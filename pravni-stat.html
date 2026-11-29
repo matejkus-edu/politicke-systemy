@@ -110,16 +110,12 @@ section.block{padding-top:44px;padding-bottom:8px}
 /* quizzes */
 .quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;margin-top:20px}
 .q-meta{color:var(--muted);margin:0}
-.who{display:inline-block;font-size:13.5px;font-weight:700;border-radius:999px;padding:3px 11px;margin-top:8px}
-.who.stat{background:var(--ink);color:var(--paper)}
-.who.obcan{background:var(--ok-bg);color:var(--ok)}
 .q-text{font-family:var(--display);font-weight:700;font-size:clamp(23px,2.6vw,32px);line-height:1.2;letter-spacing:-.01em;margin:10px 0}
 .score{display:flex;gap:16px;margin-top:18px;font-size:15px;color:var(--muted)}
 .score b{font-family:var(--display);font-size:28px;color:var(--ink);display:block;line-height:1}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opt{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600;text-align:left}
 .opt:hover{border-color:var(--ink)}
-.opts.big .opt{font-size:18px;padding:12px 22px}
 .opt.right{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
 .opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
 .primary{border:0;background:var(--ink);color:var(--paper);border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer}
@@ -298,22 +294,6 @@ footer p{margin:4px 0;max-width:80ch}
     </div>
     <p class="freedom">Svoboda je tedy výchozí stav a státní moc je výjimka, kterou musí vždy podpírat zákon.</p>
 
-    <div class="card quiz" id="quizA">
-      <div>
-        <p class="q-meta">Smí, nebo nesmí? <span data-count></span></p>
-        <span class="who" data-who></span>
-        <p class="q-text" data-q></p>
-        <div class="score" aria-live="polite"><div><b data-right>0</b>správně</div><div><b data-done>0</b>hotovo</div></div>
-      </div>
-      <div>
-        <div class="opts big" data-opts>
-          <button class="opt" data-v="smi">Smí</button>
-          <button class="opt" data-v="nesmi">Nesmí</button>
-        </div>
-        <div class="feedback" data-fb aria-live="polite"></div>
-        <div class="q-actions"><button class="primary" data-next hidden>Další situace</button></div>
-      </div>
-    </div>
   </section>
 
   <!-- 3. six principles -->
@@ -415,16 +395,6 @@ const PRINCIPLES = [
 ];
 const prById = Object.fromEntries(PRINCIPLES.map((p,i)=>[p.id, {...p, n:i+1}]));
 
-const MAY = [
- {who:"obcan", q:"Chceš natočit vtipné video o premiérovi a dát ho na internet.", a:"smi", why:"Občan smí vše, co zákon nezakazuje. Vtip a satira o politicích jsou chráněné svobodou projevu, pokud například nešíříš o premiérovi nepravdivá a poškozující tvrzení (pomluva)."},
- {who:"stat", q:"Policista chce rozehnat pokojnou demonstraci, protože se mu nelíbí heslo na transparentu.", a:"nesmi", why:"Stát smí jen to, co mu zákon dovoluje. Žádný zákon policii nedovoluje rozehnat pokojné shromáždění kvůli názoru."},
- {who:"obcan", q:"Chceš si obarvit vlasy na zeleno a jít tak ven.", a:"smi", why:"Žádný zákon to nezakazuje, takže nikdo nepotřebuje žádné povolení."},
- {who:"stat", q:"Úřad po tobě chce poplatek, který nestanoví žádný zákon.", a:"nesmi", why:"Daně a poplatky lze ukládat jen na základě zákona (Listina, čl. 11 odst. 5)."},
- {who:"stat", q:"Policista tě požádá o prokázání totožnosti v situaci, kdy mu to zákon o policii výslovně umožňuje.", a:"smi", why:"Stát smí to, co mu zákon dovoluje. Zákon o Policii ČR stanoví, kdy smí policista totožnost vyžadovat."},
- {who:"obcan", q:"Chceš se se spolužáky pravidelně scházet v kavárně a hrát deskové hry.", a:"smi", why:"Žádný zákon to nezakazuje. Listina navíc zaručuje právo svobodně se sdružovat."},
- {who:"stat", q:"Ministerstvo chce zakázat prodej knihy, protože kritizuje vládu, ale žádný zákon mu to neumožňuje.", a:"nesmi", why:"Stát smí jen to, co mu zákon dovoluje. Listina navíc zaručuje svobodu projevu a omezit ji lze jen zákonem (čl. 17)."},
- {who:"obcan", q:"Chceš řídit auto bez řidičského průkazu, protože tě to baví.", a:"nesmi", why:"Občan smí vše, co zákon nezakazuje. Tohle ale zákon zakazuje, takže svoboda tady končí."}
-];
 
 const BREACH = [
  {q:"Parlament přijme zákon, podle kterého budou potrestáni lidé, kteří loni sdíleli určitý příspěvek, i když to tehdy bylo legální.", a:"jistota", why:"Zákon nesmí platit zpětně (zákaz retroaktivity)."},
@@ -497,8 +467,6 @@ function makeQuiz(root, items, opts){
     const it = deck[qi];
     q("[data-q]").textContent = it.q;
     q("[data-count]").textContent = `(${qi+1} z ${deck.length})`;
-    const who = q("[data-who]");
-    if (who){ who.textContent = it.who==="stat" ? "Stát" : "Občan"; who.className = "who " + it.who; }
     root.querySelectorAll(".opt").forEach(o=>{ o.classList.remove("right","wrong"); o.disabled = false; });
     q("[data-fb]").className = "feedback"; q("[data-fb]").innerHTML = ""; q("[data-next]").hidden = true;
   }
@@ -518,9 +486,6 @@ function makeQuiz(root, items, opts){
   q("[data-next]").onclick = ()=>{ qi++; ask(); };
   ask();
 }
-makeQuiz(document.getElementById("quizA"), MAY, {
-  feedback:(it, ok)=>`<strong>${ok ? "Správně." : (it.a==="smi" ? "Smí." : "Nesmí.")}</strong>${esc(it.why)}`
-});
 makeQuiz(document.getElementById("quizB"), BREACH, {
   buttons: PRINCIPLES.map((p,i)=>`<button class="opt" data-v="${p.id}">${i+1}. ${esc(p.t)}</button>`).join(""),
   feedback:(it, ok)=>{
