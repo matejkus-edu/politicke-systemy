@@ -1,15 +1,12 @@
 # Politické systémy
 
-Interaktivní stránky k bloku H-GLC Demokracie a právní stát:
+Interaktivní stránky k bloku H-GLC Demokracie a právní stát: https://matejkus-edu.github.io/politicke-systemy/
 
+- `index.html`: rozcestník všech hodin bloku
 - `stat.html`: hodina 4.1 Stát a jeho funkce (prvky státu, přirozený stav a společenská smlouva, funkce státu s procvičováním, legitimita)
 - `pravni-stat.html`: hodina 4.2 Právní stát (rule by law a rule of law, co smí stát a co občan, 6 principů s příklady a citacemi z Ústavy, procvičování)
-- `index.html`: hodina 4.3 Formy vlády (politické režimy)
+- `formy-vlady.html`: hodina 4.3 Formy vlády (rozklikávací schéma forem státu a režimů, zařazení 26 států podle EIU Democracy Index 2025, z historie Československa)
+- `strany-a-ideologie.html`: hodina 4.5 Strany a ideologie (stranické systémy, pluralismus, dvě osy s procvičováním výroků, tři velké ideologie, časté omyly)
+- hodiny 4.4 Politický systém ČR, 4.6 Volby a 4.7 Legislativní proces odkazují na web [Demokracie ČR](https://matejkus-edu.github.io/demokracie-cr/)
 
-Formy vlády:
-
-- rozklikávací schéma: forma státu (monarchie, republika) a politický režim (demokracie, hybridní režim, autokracie) s podtypy
-- u každého pojmu definice, znaky, výhody a nevýhody a příklady států
-- procvičování: zařazení 26 států podle EIU Democracy Index 2025
-
-Každá stránka je jeden samostatný HTML soubor.
+Navigaci mají všechny stránky společnou v `nav.js`. Novou hodinu stačí přidat do seznamu `PAGES` a objeví se v navigaci i na rozcestníku (popisek pro rozcestník je v `index.html`).

@@ -36,13 +36,6 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--crit);outline-offset:2px;border-radius:6px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
 
-/* ---------- site navigation ---------- */
-nav.site{border-bottom:1.5px solid var(--soft);background:var(--surface)}
-nav.site .wrap{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;padding-bottom:10px}
-nav.site a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;padding:7px 13px;border-radius:9px}
-nav.site a:hover{color:var(--ink);background:var(--paper)}
-nav.site a[aria-current="page"]{color:var(--paper);background:var(--ink)}
-nav.site a span{font-weight:400;opacity:.75;margin-right:6px}
 
 /* ---------- header ---------- */
 header.top{padding-top:44px;padding-bottom:8px}
@@ -198,7 +191,7 @@ legend{font-weight:700;margin-bottom:8px}
 .scrim.on{opacity:1;pointer-events:auto}
 @media (min-width:1100px){.scrim{display:none}}
 
-footer{padding-top:44px;padding-bottom:48px;color:var(--muted);font-size:14px}
+footer.wrap{padding-top:44px;padding-bottom:48px;color:var(--muted);font-size:14px}
 footer p{margin:4px 0;max-width:80ch}
 
 /* ---------- narrower screens ---------- */
@@ -231,13 +224,8 @@ footer p{margin:4px 0;max-width:80ch}
 </head>
 <body>
 
-<nav class="site" aria-label="Stránky">
-  <div class="wrap">
-    <a href="stat.html" aria-current="page"><span>4.1</span>Stát a jeho funkce</a>
-    <a href="pravni-stat.html"><span>4.2</span>Právní stát</a>
-    <a href="./"><span>4.3</span>Formy vlády</a>
-  </div>
-</nav>
+<nav class="site" data-current="4.1"></nav>
+<script src="nav.js"></script>
 
 <header class="top wrap">
   <p class="course">H-GLC, blok Demokracie a právní stát, hodina 4.1</p>
@@ -570,7 +558,7 @@ document.addEventListener("click", e=>{
     const v = VERDICTS[(state.consent?"1":"0") + (state.rules?"1":"0")];
     const el = document.getElementById("verdict");
     el.className = "verdict v-" + v.k;
-    el.innerHTML = `<h4>${esc(v.h)}</h4><p>${esc(v.p)}</p><p class="ex">${esc(v.ex)}${v.link ? ` Srovnej s hybridními režimy na stránce <a class="linkbtn" href="./">Formy vlády</a>.` : ""}</p>`;
+    el.innerHTML = `<h4>${esc(v.h)}</h4><p>${esc(v.p)}</p><p class="ex">${esc(v.ex)}${v.link ? ` Srovnej s hybridními režimy na stránce <a class="linkbtn" href="formy-vlady.html">Formy vlády</a>.` : ""}</p>`;
   }
   document.querySelectorAll(".sw").forEach(sw=>{
     sw.addEventListener("click", ()=>{
