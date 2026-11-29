@@ -91,15 +91,20 @@ section.block{padding-top:44px;padding-bottom:8px}
 .sc{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .side h3{font-family:var(--display);font-weight:800;font-size:26px;margin:0 0 2px}
 .side .rule{font-size:18px;margin:0 0 16px;min-height:3.2em}
-.field{position:relative;height:190px;border-radius:16px;overflow:hidden;border:1.5px solid var(--soft)}
-.field.state{background:repeating-linear-gradient(135deg, var(--soft) 0 10px, transparent 10px 20px), var(--paper)}
-.field.citizen{background:var(--ok-bg)}
-.island{position:absolute;border-radius:40% 55% 45% 50%;display:grid;place-items:center;text-align:center;font-weight:700;font-size:14px;padding:8px}
-.field.state .island{background:var(--ok-bg);border:2px solid var(--ok);color:var(--ok);left:50%;top:50%;width:62%;height:62%;transform:translate(-50%,-50%)}
-.field.citizen .island{background:var(--bad-bg);border:2px solid var(--bad);color:var(--bad);width:28%;height:34%;font-size:13px}
-.field .bg-label{position:absolute;left:12px;bottom:8px;font-size:13.5px;font-weight:600;color:var(--muted)}
-.field.citizen .bg-label{color:var(--ok)}
-.side .src{margin-top:12px}
+.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tiles li{display:flex;align-items:center;gap:8px;min-height:54px;border-radius:11px;padding:8px 11px;font-size:14px;font-weight:600;line-height:1.25;border:1.5px solid}
+.tiles svg{flex:none;width:18px;height:18px}
+.tiles .no{background:var(--paper);border-color:var(--line);border-style:dashed;color:var(--muted)}
+.tiles .no svg{opacity:.6}
+.tiles .yes{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.tiles .ban{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.tiles .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;font-size:14px;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:14px;height:14px;border-radius:4px;border:1.5px solid}
+.key .yes{background:var(--ok-bg);border-color:var(--ok)} .key .ban{background:var(--bad-bg);border-color:var(--bad)} .key .no{background:var(--paper);border-color:var(--line);border-style:dashed}
+.key b{color:var(--ink)}
+.side .src{margin-top:18px}
 .freedom{font-family:var(--display);font-size:clamp(20px,2.2vw,26px);font-weight:700;line-height:1.25;margin:20px 0 0;max-width:46ch}
 
 /* quizzes */
@@ -181,6 +186,8 @@ footer p{margin:4px 0;max-width:80ch}
   header.top{padding-top:28px}
   .card{padding:20px 18px;border-radius:18px}
   .sc{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr 1fr}
+  .tiles li{min-height:48px;font-size:13.5px}
   .side .rule{min-height:0}
   .principles,.links{grid-template-columns:1fr}
   .stack{height:330px}
@@ -251,20 +258,41 @@ footer p{margin:4px 0;max-width:80ch}
       <div class="card side">
         <h3>Stát</h3>
         <p class="rule">smí jen to, co mu zákon dovoluje.</p>
-        <div class="field state" role="img" aria-label="Velká plocha zakázaného, uvnitř ostrov toho, co zákon státu dovoluje">
-          <div class="island">co zákon dovoluje</div>
-          <span class="bg-label">všechno ostatní nesmí</span>
-        </div>
+        <ul class="tiles" aria-label="Příklady: co stát smí a nesmí">
+          <li class="no"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>rozehnat pokojný protest<span class="sr"> (nesmí)</span></span></li>
+          <li class="yes"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.3l2.6 2.6L14 7.5" fill="none" stroke="var(--surface)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>vybírat daně, které stanoví zákon<span class="sr"> (smí)</span></span></li>
+          <li class="no"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>zakázat knihu<span class="sr"> (nesmí)</span></span></li>
+          <li class="no"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>číst ti zprávy bez soudu<span class="sr"> (nesmí)</span></span></li>
+          <li class="no"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>vybrat poplatek navíc<span class="sr"> (nesmí)</span></span></li>
+          <li class="yes"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.3l2.6 2.6L14 7.5" fill="none" stroke="var(--surface)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>zadržet podezřelého podle zákona<span class="sr"> (smí)</span></span></li>
+          <li class="no"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>potrestat tě za vtip<span class="sr"> (nesmí)</span></span></li>
+          <li class="no"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>prohledat byt bez příkazu<span class="sr"> (nesmí)</span></span></li>
+          <li class="no"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>určit ti povolání<span class="sr"> (nesmí)</span></span></li>
+          <li class="yes"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.3l2.6 2.6L14 7.5" fill="none" stroke="var(--surface)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>vydat ti pas<span class="sr"> (smí)</span></span></li>
+          <li class="no"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>zavřít tě bez soudu<span class="sr"> (nesmí)</span></span></li>
+          <li class="no"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>zakázat ti cestovat<span class="sr"> (nesmí)</span></span></li>
+        </ul>
+        <p class="key"><span><i class="yes"></i><b>dovoluje zákon</b></span><span><i class="no"></i>všechno ostatní stát nesmí</span></p>
         <p class="law src">„Státní moc slouží všem občanům a lze ji uplatňovat jen v případech, v mezích a způsoby, které stanoví zákon.“<small>Ústava ČR, čl. 2 odst. 3</small></p>
       </div>
       <div class="card side">
         <h3>Občan</h3>
         <p class="rule">smí vše, co zákon nezakazuje, a nikdo ho nesmí nutit dělat, co zákon neukládá.</p>
-        <div class="field citizen" role="img" aria-label="Velká plocha dovoleného, uvnitř několik ostrůvků toho, co zákon zakazuje">
-          <div class="island" style="left:10%;top:14%">zakázáno zákonem</div>
-          <div class="island" style="left:58%;top:40%">zakázáno zákonem</div>
-          <span class="bg-label">všechno ostatní smí</span>
-        </div>
+        <ul class="tiles" aria-label="Příklady: co občan smí a nesmí">
+          <li class="yes"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.3l2.6 2.6L14 7.5" fill="none" stroke="var(--surface)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>obarvit si vlasy<span class="sr"> (smí)</span></span></li>
+          <li class="yes"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.3l2.6 2.6L14 7.5" fill="none" stroke="var(--surface)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kritizovat vládu<span class="sr"> (smí)</span></span></li>
+          <li class="ban"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M7 7l6 6M13 7l-6 6" stroke="var(--surface)" stroke-width="2.2" stroke-linecap="round"/></svg><span>krást<span class="sr"> (nesmí)</span></span></li>
+          <li class="yes"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.3l2.6 2.6L14 7.5" fill="none" stroke="var(--surface)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>jít na demonstraci<span class="sr"> (smí)</span></span></li>
+          <li class="yes"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.3l2.6 2.6L14 7.5" fill="none" stroke="var(--surface)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>založit spolek<span class="sr"> (smí)</span></span></li>
+          <li class="yes"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.3l2.6 2.6L14 7.5" fill="none" stroke="var(--surface)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>natočit video<span class="sr"> (smí)</span></span></li>
+          <li class="yes"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.3l2.6 2.6L14 7.5" fill="none" stroke="var(--surface)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>cestovat<span class="sr"> (smí)</span></span></li>
+          <li class="ban"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M7 7l6 6M13 7l-6 6" stroke="var(--surface)" stroke-width="2.2" stroke-linecap="round"/></svg><span>řídit bez řidičáku<span class="sr"> (nesmí)</span></span></li>
+          <li class="yes"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.3l2.6 2.6L14 7.5" fill="none" stroke="var(--surface)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>podnikat<span class="sr"> (smí)</span></span></li>
+          <li class="yes"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.3l2.6 2.6L14 7.5" fill="none" stroke="var(--surface)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>věřit, čemu chceš<span class="sr"> (smí)</span></span></li>
+          <li class="yes"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.3l2.6 2.6L14 7.5" fill="none" stroke="var(--surface)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>hrát deskovky<span class="sr"> (smí)</span></span></li>
+          <li class="ban"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M7 7l6 6M13 7l-6 6" stroke="var(--surface)" stroke-width="2.2" stroke-linecap="round"/></svg><span>ubližovat druhým<span class="sr"> (nesmí)</span></span></li>
+        </ul>
+        <p class="key"><span><i class="ban"></i><b>zakazuje zákon</b></span><span><i class="yes"></i>všechno ostatní občan smí</span></p>
         <p class="law src">„Každý občan může činit, co není zákonem zakázáno, a nikdo nesmí být nucen činit, co zákon neukládá.“<small>Ústava ČR, čl. 2 odst. 4</small></p>
       </div>
     </div>
