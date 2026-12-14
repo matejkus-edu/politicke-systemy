@@ -10,7 +10,7 @@
     { id: "4.4", href: SIM + "#mapa", label: "Politický systém ČR", ext: true },
     { id: "4.5", href: "strany-a-ideologie.html", label: "Strany a ideologie" },
     { id: "4.6", href: SIM + "#volby", label: "Volby", ext: true },
-    { id: "4.7", href: SIM + "#vlada", label: "Vznik vlády, vládní koalice vs. opozice", ext: true },
+    { id: "4.7", href: SIM + "#vlada", label: "Vláda a opozice", ext: true },
     { id: "4.8", href: SIM + "#zakon", label: "Legislativní proces", ext: true }
   ];
   window.SITE_PAGES = PAGES;
@@ -18,15 +18,17 @@
 
   var css =
     "nav.site{border-bottom:1.5px solid var(--soft);background:var(--surface)}" +
-    "nav.site .wrap{display:flex;flex-wrap:wrap;gap:2px;padding-top:10px;padding-bottom:10px}" +
-    "nav.site a{position:relative;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--muted);text-decoration:none;font-weight:600;font-size:14.5px;padding:7px 9px;border-radius:9px}" +
+    "nav.site .wrap{display:flex;flex-wrap:nowrap;gap:2px;padding-top:10px;padding-bottom:10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}" +
+    "nav.site .wrap::-webkit-scrollbar{display:none}" +
+    "nav.site .wrap.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}" +
+    "nav.site a{position:relative;display:inline-flex;align-items:center;gap:5px;flex:none;white-space:nowrap;color:var(--muted);text-decoration:none;font-weight:600;font-size:13.5px;padding:7px 6px;border-radius:9px}" +
     "nav.site a:hover{color:var(--ink);background:var(--paper)}" +
     "nav.site a[aria-current=page]{color:var(--paper);background:var(--ink)}" +
     "nav.site a .num{font-weight:400;opacity:.75}" +
     "nav.site a svg{width:11px;height:11px;opacity:.7;flex:none}" +
     "nav.site a svg.home{width:17px;height:17px;opacity:1}" +
-    "nav.site .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}" +
-    "@media (max-width:820px){nav.site .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}nav.site .wrap::-webkit-scrollbar{display:none}}";
+    "nav.site a:first-child{padding:7px 9px;margin-right:2px}" +
+    "nav.site .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}";
   var style = document.createElement("style");
   style.textContent = css;
   document.head.appendChild(style);
@@ -46,8 +48,16 @@
     }
     nav.innerHTML = '<div class="wrap">' + html + "</div>";
     var active = nav.querySelector("[aria-current]");
-    if (active && active.scrollIntoView && window.matchMedia("(max-width:820px)").matches) {
-      var w = nav.firstChild; w.scrollLeft = active.offsetLeft - 16;
+    var w = nav.firstChild;
+    if (active && w.scrollWidth > w.clientWidth + 2) {
+      var ar = active.getBoundingClientRect(), wr = w.getBoundingClientRect();
+      if (ar.right > wr.right) w.scrollLeft += ar.left - wr.left - 16;
     }
+    (function (w) {
+      function fade() { w.classList.toggle("more-r", w.scrollLeft + w.clientWidth < w.scrollWidth - 2); }
+      w.addEventListener("scroll", fade, { passive: true });
+      window.addEventListener("resize", fade);
+      fade();
+    })(w);
   }
 })();
