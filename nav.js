@@ -10,7 +10,8 @@
     { id: "4.4", href: SIM + "#mapa", label: "Politický systém ČR", ext: true },
     { id: "4.5", href: "strany-a-ideologie.html", label: "Strany a ideologie" },
     { id: "4.6", href: SIM + "#volby", label: "Volby", ext: true },
-    { id: "4.7", href: SIM + "#zakon", label: "Legislativní proces", ext: true }
+    { id: "4.7", href: SIM + "#vlada", label: "Vznik vlády, vládní koalice vs. opozice", ext: true },
+    { id: "4.8", href: SIM + "#zakon", label: "Legislativní proces", ext: true }
   ];
   window.SITE_PAGES = PAGES;
   window.SITE_SIM = SIM;
